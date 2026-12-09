@@ -1,53 +1,49 @@
 <?php
 /**
- * Adds custom classes to the array of body classes.
+ * Body classes.
  *
- * @param array $classes Classes for the body element.
- *
- * @return array Body classes.
+ * @package jaws
  */
 
-add_filter( 'body_class', function($classes) {
-	// Allows for incorrect snake case like is_IE to be used without throwing errors.
-	global $is_IE, $is_edge, $is_safari;
-
-	// If it's IE, add a class.
-	if ( $is_IE ) {
-		$classes[] = 'ie';
-	}
-
-	// If it's Edge, add a class.
-	if ( $is_edge ) {
-		$classes[] = 'edge';
-	}
-
-	// If it's Safari, add a class.
-	if ( $is_safari ) {
-		$classes[] = 'safari';
-	}
-
-	// Are we on mobile?
-	if ( wp_is_mobile() ) {
-		$classes[] = 'mobile';
-	}
-
-	// Give all pages a unique class.
+/**
+ * Add custom body classes.
+ *
+ * @param string[] $classes Body classes.
+ *
+ * @return string[] Body classes.
+ */
+function jaws_body_classes( $classes ) {
+	// Give every page a slug-based class, e.g. page-about.
 	if ( is_page() ) {
-		$classes[] = 'page-' . basename( get_permalink() );
+		$slug = get_post_field( 'post_name', get_queried_object_id() );
+
+		if ( $slug ) {
+			$classes[] = 'page-' . sanitize_html_class( $slug );
+		}
 	}
 
-	// Adds a class of hfeed to non-singular pages.
 	if ( ! is_singular() ) {
 		$classes[] = 'hfeed';
 	}
 
-	// Adds a class of group-blog to blogs with more than 1 published author.
 	if ( is_multi_author() ) {
 		$classes[] = 'group-blog';
 	}
 
-	// Adds "no-js" class. If JS is enabled, this will be replaced (by javascript) to "js".
+	// Swapped for "js" by jaws_print_js_class_script() before first paint.
 	$classes[] = 'no-js';
 
 	return $classes;
-});
+}
+add_filter( 'body_class', 'jaws_body_classes' );
+
+/**
+ * Replace the "no-js" body class with "js" before the page renders, so
+ * JavaScript-dependent styles apply without a flash of unstyled content.
+ *
+ * @return void
+ */
+function jaws_print_js_class_script() {
+	wp_print_inline_script_tag( "document.body.classList.replace('no-js','js');" );
+}
+add_action( 'wp_body_open', 'jaws_print_js_class_script', 1 );

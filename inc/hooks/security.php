@@ -1,27 +1,28 @@
 <?php
 /**
- * Enable or disable certain functionality to harden WordPress.
+ * Hardening.
+ *
+ * @package jaws
  */
 
-/**
- * Remove generator meta tags.
- *
- * @see https://developer.wordpress.org/reference/functions/the_generator/
- */
-add_filter( 'the_generator', '__return_false' );
+// Remove the WordPress version generator meta tag.
+add_filter( 'the_generator', '__return_empty_string' );
+remove_action( 'wp_head', 'wp_generator' );
 
-/**
- * Disable XML RPC.
- *
- * @see https://developer.wordpress.org/reference/hooks/xmlrpc_enabled/
- */
+// Disable XML-RPC. Remove these lines if the site needs Jetpack, the mobile apps or pingbacks.
 add_filter( 'xmlrpc_enabled', '__return_false' );
+remove_action( 'wp_head', 'rsd_link' );
 
 /**
- * Change REST-API header from "null" to "*".
+ * Remove the X-Pingback header, which advertises the disabled XML-RPC endpoint.
  *
- * @see https://w3c.github.io/webappsec-cors-for-developers/#avoid-returning-access-control-allow-origin-null
+ * @param array $headers Response headers.
+ *
+ * @return array Headers.
  */
-// add_action( 'rest_api_init', function() {
-// 	header( 'Access-Control-Allow-Origin: *' );
-// } );
+function jaws_remove_pingback_header( $headers ) {
+	unset( $headers['X-Pingback'] );
+
+	return $headers;
+}
+add_filter( 'wp_headers', 'jaws_remove_pingback_header' );

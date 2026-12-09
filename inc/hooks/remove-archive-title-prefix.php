@@ -1,18 +1,22 @@
 <?php
 /**
- * Removes or Adjusts the prefix on category archive page titles.
+ * Archive title prefixes.
  *
- * @param string $block_title The default $block_title of the page.
- *
- * @return string The updated $block_title.
+ * @package jaws
  */
-add_filter( 'get_the_archive_title', function() {
-	// Get the single category title with no prefix.
-	$single_cat_title = single_term_title( '', false );
 
+/**
+ * Remove the "Category:", "Tag:" and taxonomy prefixes from archive titles.
+ *
+ * @param string $prefix Archive title prefix.
+ *
+ * @return string Prefix.
+ */
+function jaws_archive_title_prefix( $prefix ) {
 	if ( is_category() || is_tag() || is_tax() ) {
-		return esc_html( $single_cat_title );
+		return '';
 	}
 
-	return $block_title;
-} );
+	return $prefix;
+}
+add_filter( 'get_the_archive_title_prefix', 'jaws_archive_title_prefix' );
