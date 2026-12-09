@@ -1,17 +1,12 @@
 /**
- * File window-ready.js
- *
- * Add a "ready" class to <body> when window is ready.
+ * Add a "ready" class to <body> once the DOM is ready.
  */
 function windowReady() {
 	document.body.classList.add('ready');
 }
 
-if (
-	('complete' === document.readyState || 'loading' !== document.readyState) &&
-	!document.documentElement.doScroll
-) {
-	windowReady();
-} else {
+if (document.readyState === 'loading') {
 	document.addEventListener('DOMContentLoaded', windowReady);
+} else {
+	windowReady();
 }

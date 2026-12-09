@@ -1,1 +1,25 @@
-// Footer
+// Site footer.
+
+.site-footer__inner {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1rem;
+	justify-content: space-between;
+	margin-inline: auto;
+	max-width: var(--wp--style--global--wide-size, 1400px);
+	padding: 2rem var(--site-gutter, 1.25rem);
+}
+
+.footer-navigation .menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.site-info {
+	margin: 0;
+}

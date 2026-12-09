@@ -1,4 +1,6 @@
 // Critical CSS
-// Import partials for "above the fold" (barf) styles.
+// Inlined in <head> (see inc/setup/scripts.php). Keep it small: only what is
+// needed to render the top of the page.
 
+@use 'a11y';
 @use 'header';

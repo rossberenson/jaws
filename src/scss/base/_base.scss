@@ -1,13 +1,14 @@
 // Global Resets/Overrides
 
+@use '../global/fonts-mixins' as fonts;
+
 *,
 ::after,
 ::before {
-
 	box-sizing: border-box;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	word-wrap: break-word;
+	overflow-wrap: break-word;
 }
 
 html {
@@ -15,9 +16,33 @@ html {
 }
 
 body {
-	@include sans(400, normal, true);
+	margin: 0;
+
+	@include fonts.sans(400, normal, true);
+}
+
+img,
+video {
+	height: auto;
+	max-width: 100%;
 }
 
 pre {
-	overflow: auto
+	overflow: auto;
+}
+
+// Respect the user's reduced motion preference everywhere.
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	::after,
+	::before {
+		animation-duration: 0.01ms !important; // stylelint-disable-line declaration-no-important
+		animation-iteration-count: 1 !important; // stylelint-disable-line declaration-no-important
+		scroll-behavior: auto !important; // stylelint-disable-line declaration-no-important
+		transition-duration: 0.01ms !important; // stylelint-disable-line declaration-no-important
+	}
 }

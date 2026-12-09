@@ -1,0 +1,37 @@
+// Accessibility helpers needed before anything else renders.
+
+.screen-reader-text {
+	border: 0;
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute !important; // stylelint-disable-line declaration-no-important
+	width: 1px;
+}
+
+.skip-link:focus,
+.screen-reader-text:focus {
+	background-color: #fff;
+	box-shadow: 0 0 0 3px #000;
+	clip-path: none;
+	color: #000;
+	display: block;
+	font-size: 1rem;
+	font-weight: 700;
+	height: auto;
+	left: 0.5rem;
+	line-height: normal;
+	padding: 1rem 1.5rem;
+	text-decoration: none;
+	top: 0.5rem;
+	width: auto;
+	z-index: 100000;
+}
+
+// Visible keyboard focus for every interactive element.
+:focus-visible {
+	outline: 2px solid currentcolor;
+	outline-offset: 2px;
+}

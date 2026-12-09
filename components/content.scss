@@ -1,0 +1,39 @@
+// Post summaries, single posts and pages (components/content*.php).
+
+.content-area,
+.entry--single,
+.entry--page .entry-header {
+	margin-inline: auto;
+	max-width: var(--wp--style--global--content-size, 1142px);
+	padding-inline: var(--site-gutter, 1.25rem);
+}
+
+.page-header {
+	margin-block: 2rem;
+}
+
+.post-list {
+	display: grid;
+	gap: 2rem;
+}
+
+.entry-title a {
+	color: inherit;
+	text-decoration: none;
+
+	&:hover,
+	&:focus-visible {
+		text-decoration: underline;
+	}
+}
+
+.entry-meta,
+.entry-type {
+	font-size: 0.875rem;
+}
+
+.entry-thumbnail img {
+	display: block;
+	height: auto;
+	max-width: 100%;
+}

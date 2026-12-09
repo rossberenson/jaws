@@ -5,14 +5,14 @@
 }
 
 .wp-block-list ul:not( .menu, .sub-menu ) {
-	margin-bottom: 16px;
 	list-style: disc inside;
+	margin-bottom: 16px;
 }
 
 .wp-block-list ol {
+	list-style: decimal inside;
 
 	margin-bottom: 16px;
-	list-style: decimal inside;
 }
 
 .wp-block-list li li,

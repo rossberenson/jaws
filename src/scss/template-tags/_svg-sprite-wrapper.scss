@@ -1,6 +1,10 @@
+// The inline SVG sprite is never displayed; icons reference it with <use>.
 .svg-sprite-wrapper {
-	width: 0;
-	height: 0;
-	position: absolute;
-	overflow: hidden;
+	display: none;
+}
+
+.icon {
+	display: inline-block;
+	fill: currentcolor;
+	vertical-align: middle;
 }

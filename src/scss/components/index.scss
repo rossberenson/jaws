@@ -1,1 +1,5 @@
-// @use 'component';
+// Theme-wide components. Per-template-part styles live next to the PHP in
+// /components and are imported automatically (see _components-auto.scss).
+
+@use 'footer';
+@use 'pagination';
