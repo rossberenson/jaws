@@ -1,71 +1,85 @@
 {
-  "name": "jaws-theme",
-  "version": "1.0.0",
-  "private": true,
-  "description": "JAWS WordPress Theme Starter",
-  "main": "index.js",
-  "author": "Ross Berenson",
-  "license": "ISC",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/rossberenson/JAWS.git"
-  },
-  "engines": {
-    "node": ">=18",
-    "npm": ">=9"
-  },
-  "scripts": {
-    "build": "cross-env NODE_ENV=production wp-scripts build --webpack-copy-php",
-    "check-engines": "wp-scripts check-engines",
-    "check-licenses": "wp-scripts check-licenses",
-    "format": "wp-scripts format",
-    "lint": "run-p lint:*",
-    "lint:css": "wp-scripts lint-style",
-    "lint:js": "wp-scripts lint-js",
-    "lint:md:docs": "wp-scripts lint-md-docs",
-    "lint:pkg-json": "wp-scripts lint-pkg-json",
-    "lint:php": "composer run-script lint",
-    "build:pot": "composer run-script pot",
-    "packages-update": "wp-scripts packages-update",
-    "setup": "composer install --quiet && npm install && npm run build",
-    "config": "node setup/setup.mjs",
-    "plugin-zip": "wp-scripts plugin-zip",
-    "start": "wp-scripts start --webpack-copy-php",
-    "dev": "npm run watch",
-    "watch": "run-p start sync",
-    "test:e2e": "wp-scripts test-e2e",
-    "test:unit": "wp-scripts test-unit-js",
-    "sync": "browser-sync start --https --proxy https://site-url.local --no-open --files 'build/*.*, **/*.html, **/*.php, !node_modules/**/*.html'"
-  },
-  "devDependencies": {
-    "@wordpress/eslint-plugin": "^17.10.0",
-    "@wordpress/prettier-config": "^3.10.0",
-    "@wordpress/scripts": "^27.4.0",
-    "@wordpress/stylelint-config": "^21.36.0",
-    "eslint": "^8.44.0",
-    "eslint-config-prettier": "^8.8.0",
-    "eslint-plugin-jsdoc": "^46.9.0",
-    "eslint-plugin-prettier": "^5.0.0-alpha.1",
-    "prettier": "^3.0.0",
-    "stylelint-config-prettier": "^9.0.5",
-    "stylelint-order": "^6.0.3"
-  },
-  "dependencies": {
-    "browser-sync": "^2.23.7",
-    "clean-webpack-plugin": "^4.0.0",
-    "copy-webpack-plugin": "^11.0.0",
-    "cross-env": "^7.0.3",
-    "eslint-plugin-eslint-comments": "^3.2.0",
-    "eslint-webpack-plugin": "^4.0.1",
-    "glob": "^11.0.3",
-    "inquirer": "^9.2.9",
-    "mini-css-extract-plugin": "^2.7.6",
-    "npm-run-all": "^4.1.5",
-    "path": "^0.12.7",
-    "sass-embedded": "^1.89.2",
-    "shelljs": "^0.8.5",
-    "svg-spritemap-webpack-plugin": "^4.5.0",
-    "svg-transform-loader": "^2.0.13",
-    "webpack-merge": "^5.9.0"
-  }
+	"name": "jaws-theme",
+	"version": "1.0.0",
+	"private": true,
+	"description": "JAWS WordPress Theme Starter",
+	"author": "Ross Berenson",
+	"license": "GPL-2.0-or-later",
+	"keywords": [
+		"wordpress",
+		"wordpress-theme",
+		"starter-theme",
+		"gutenberg"
+	],
+	"homepage": "https://github.com/rossberenson/JAWS#readme",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/rossberenson/JAWS.git"
+	},
+	"bugs": {
+		"url": "https://github.com/rossberenson/JAWS/issues"
+	},
+	"engines": {
+		"node": "^22.22.2 || ^24.15.0 || >=26.0.0",
+		"npm": ">=10"
+	},
+	"files": [
+		"*.php",
+		"style.css",
+		"theme.json",
+		"screenshot.png",
+		"acf-json",
+		"build",
+		"components/**/*.php",
+		"inc",
+		"languages",
+		"tgmpa/*.php",
+		"tgmpa/LICENSE.md"
+	],
+	"devDependencies": {
+		"@wordpress/eslint-plugin": "^29.0.0",
+		"@wordpress/prettier-config": "^5.3.0",
+		"@wordpress/scripts": "^37.3.0",
+		"@wordpress/stylelint-config": "^27.3.0",
+		"browser-sync": "^3.0.4",
+		"copy-webpack-plugin": "^14.0.0",
+		"npm-run-all2": "^9.1.0",
+		"stylelint-order": "^7.0.0",
+		"svg-spritemap-webpack-plugin": "^5.1.5"
+	},
+	"overrides": {
+		"engine.io-client": {
+			"ws": "^8.23.0"
+		},
+		"markdownlint-cli": "^0.50.1",
+		"svg-spritemap-webpack-plugin": {
+			"glob": "^14.0.9"
+		},
+		"katex": "^0.18.2"
+	},
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php",
+		"build:pot": "composer run-script pot",
+		"check-engines": "wp-scripts check-engines",
+		"check-licenses": "wp-scripts check-licenses",
+		"config": "node setup/setup.mjs",
+		"dev": "npm run watch",
+		"format": "wp-scripts format",
+		"lint": "run-s lint:*",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"lint:md:docs": "wp-scripts lint-md-docs",
+		"lint:pkg-json": "wp-scripts lint-pkg-json",
+		"lint:php": "composer run-script lint",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip",
+		"setup": "composer install && npm ci && npm run build",
+		"start": "wp-scripts start --webpack-copy-php",
+		"sync": "browser-sync start --config bs-config.cjs",
+		"test": "run-s test:js test:php",
+		"test:js": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test \"tests/js/**/*.test.js\"",
+		"test:php": "composer run-script test",
+		"test:smoke": "node tests/smoke/run.mjs",
+		"watch": "run-p start sync"
+	}
 }

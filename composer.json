@@ -9,30 +9,39 @@
 			"email": "ross@justdev.co"
 		}
 	],
+	"require": {
+		"php": ">=8.1",
+		"composer/installers": "^2.3"
+	},
+	"require-dev": {
+		"brain/monkey": "^2.6",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.2",
+		"php-stubs/acf-pro-stubs": "^6.5",
+		"php-stubs/wordpress-stubs": "^6.5 || ^7.0",
+		"phpcompatibility/phpcompatibility-wp": "^2.1.8",
+		"phpunit/phpunit": "^10.5",
+		"squizlabs/php_codesniffer": "^3.13",
+		"wp-cli/i18n-command": "^2.6 || ^3.0",
+		"wp-coding-standards/wpcs": "^3.4"
+	},
 	"config": {
 		"platform": {
-			"php": "8.0"
+			"php": "8.1.0"
 		},
 		"allow-plugins": {
 			"composer/installers": true,
 			"dealerdirect/phpcodesniffer-composer-installer": true
-		}
-	},
-	"require": {
-		"composer/installers": "^2.0.0"
-	},
-	"require-dev": {
-		"dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
-		"php-stubs/acf-pro-stubs": "^6.0",
-		"php-stubs/wordpress-stubs": "^6.1",
-		"phpcompatibility/phpcompatibility-wp": "^2.1.4",
-		"wp-cli/wp-cli-bundle": "^2.7",
-		"wp-coding-standards/wpcs": "^3.0",
-		"squizlabs/php_codesniffer": "^3.0"
+		},
+		"sort-packages": true
 	},
 	"scripts": {
 		"format": "phpcbf --report=summary,source",
-		"lint": "phpcs --report=summary,source",
-		"pot": "wp i18n make-pot . build/languages/jaws.pot --exclude=node_modules,vendor,build --allow-root"
+		"lint": [
+			"@lint:syntax",
+			"phpcs --report=summary,source"
+		],
+		"lint:syntax": "find . -name '*.php' -not -path './vendor/*' -not -path './node_modules/*' -print0 | xargs -0 -n1 -P4 php -l -n | (! grep -v '^No syntax errors detected')",
+		"pot": "wp i18n make-pot . languages/jaws.pot --slug=jaws --domain=jaws --exclude=node_modules,vendor,build,tests",
+		"test": "phpunit"
 	}
 }

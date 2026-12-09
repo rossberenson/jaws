@@ -1,6 +1,5 @@
 build/
 vendor/
-src/fonts
-dist/
-!.*.js
 node_modules/
+src/fonts/
+src/scss/components/_components-auto.scss
