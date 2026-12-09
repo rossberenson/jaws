@@ -1,4 +1,4 @@
-import './block-variations/index';
-import './block-filters/index';
-import './block-styles/index';
+/**
+ * wp-admin entry. Only the compiled CSS (build/admin.css) is enqueued.
+ */
 import './scss/admin.scss';

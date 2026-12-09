@@ -1,12 +1,15 @@
 /*
-Theme Name: Project Name
+Theme Name: JAWS
 Author: Ross Berenson
-Description: WordPress Starter Theme meant for hacking.
+Description: WordPress starter theme meant for hacking. Classic PHP templates with block editor support, ACF and React block foundations, and a webpack build powered by @wordpress/scripts.
 Version: 1.0.0
+Requires at least: 6.5
+Requires PHP: 8.1
 License: GNU General Public License v2 or later
-License URI: http://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: text-domain
-Requires at least: 6.0
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: jaws
+Domain Path: /languages
 
 This theme, like WordPress, is licensed under the GPL.
+Styles are compiled to /build. This file only holds the theme header.
 */

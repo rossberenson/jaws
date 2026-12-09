@@ -1,50 +1,41 @@
 <?php
 /**
- * Sets up theme defaults and registers support for various WordPress features.
+ * Theme setup.
  *
- * Note that this function is hooked into the after_setup_theme hook, which
- * runs before the init hook. The init hook is too late for some features, such
- * as indicating support for post thumbnails.
-
+ * @package jaws
  */
-add_action( 'after_setup_theme', function() {
-	/**
-	 * Make theme available for translation.
-	 * Translations can be filed in the /languages/ directory.
-	 */
-	load_theme_textdomain( 'text-domain', get_template_directory() . '/build/languages' );
 
-	// Add default posts and comments RSS feed links to head.
+/**
+ * Set up theme defaults and register support for WordPress features.
+ *
+ * @return void
+ */
+function jaws_setup() {
+	// Translations: wp.org language packs load automatically; this loads /languages for custom ones.
+	load_theme_textdomain( 'jaws', get_template_directory() . '/languages' );
+
 	add_theme_support( 'automatic-feed-links' );
-
-	/**
-	 * Let WordPress manage the document title.
-	 * By adding theme support, we declare that this theme does not use a
-	 * hard-coded <title> tag in the document head, and expect WordPress to
-	 * provide it for us.
-	 */
 	add_theme_support( 'title-tag' );
-
-	/**
-	 * Enable support for Post Thumbnails on posts and pages.
-	 *
-	 * @link https://developer.wordpress.org/themes/functionality/featured-images-post-thumbnails/
-	 */
 	add_theme_support( 'post-thumbnails' );
 	add_image_size( 'image-crop', 1920, 1080, false );
 
-	// Register navigation menus.
-	register_nav_menus(
+	add_theme_support(
+		'custom-logo',
 		[
-			'primary' => esc_html__( 'Primary Menu', 'text-domain' ),
-			'footer'  => esc_html__( 'Footer Menu', 'text-domain' ),
+			'height'      => 120,
+			'width'       => 400,
+			'flex-height' => true,
+			'flex-width'  => true,
 		]
 	);
 
-	/**
-	 * Switch default core markup for search form, comment form, and comments
-	 * to output valid HTML5.
-	 */
+	register_nav_menus(
+		[
+			'primary' => esc_html__( 'Primary Menu', 'jaws' ),
+			'footer'  => esc_html__( 'Footer Menu', 'jaws' ),
+		]
+	);
+
 	add_theme_support(
 		'html5',
 		[
@@ -53,30 +44,29 @@ add_action( 'after_setup_theme', function() {
 			'comment-list',
 			'gallery',
 			'caption',
+			'style',
+			'script',
+			'navigation-widgets',
 		]
 	);
 
-	// Gutenberg support for full-width/wide alignment of supported blocks.
 	add_theme_support( 'align-wide' );
-
-	// Gutenberg editor styles support.
-	add_theme_support( 'editor-styles' );
-	add_editor_style( 'build/index.css' );
-
-	// Gutenberg responsive embed support.
 	add_theme_support( 'responsive-embeds' );
 
-	// Add opotion pages.
-	// if ( function_exists( 'acf_add_options_page' ) ) {
+	// Load the front-end stylesheet into the block editor canvas.
+	add_theme_support( 'editor-styles' );
+	add_editor_style( 'build/index.css' );
+}
+add_action( 'after_setup_theme', 'jaws_setup' );
 
-	// 	acf_add_options_page(
-	// 		array(
-	// 			'page_title' => 'Theme Settings',
-	// 			'menu_title' => 'Theme Settings',
-	// 			'menu_slug'  => 'theme-settings',
-	// 			'capability' => 'edit_posts',
-	// 			'redirect'   => false,
-	// 		)
-	// 	);
-	// }
-} );
+/**
+ * Set the content width used for embeds and image `sizes`.
+ * Keep in sync with settings.layout.contentSize in theme.json.
+ *
+ * @return void
+ */
+function jaws_content_width() {
+	// phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Core global.
+	$GLOBALS['content_width'] = 1142;
+}
+add_action( 'after_setup_theme', 'jaws_content_width', 0 );
