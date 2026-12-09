@@ -1,0 +1,312 @@
+# Copyright (C) 2026 Ross Berenson
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-08T23:11:13+00:00\n"
+"Project-Id-Version: JAWS 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/jaws\n"
+"X-Domain: jaws\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "JAWS"
+msgstr ""
+
+#. Description of the theme
+#: style.css:4
+msgid "WordPress starter theme meant for hacking. Classic PHP templates with block editor support, ACF and React block foundations, and a webpack build powered by @wordpress/scripts."
+msgstr ""
+
+#. Author of the theme
+#: style.css:3
+msgid "Ross Berenson"
+msgstr ""
+
+#: 404.php:15
+msgid "Page not found"
+msgstr ""
+
+#: 404.php:19
+msgid "Nothing was found at this location. Try a search or head back to the home page."
+msgstr ""
+
+#: 404.php:21
+msgid "Go to the home page"
+msgstr ""
+
+#. translators: 1: number of comments, 2: post title.
+#: comments.php:25
+#, php-format
+msgid "%1$s comment on &ldquo;%2$s&rdquo;"
+msgid_plural "%1$s comments on &ldquo;%2$s&rdquo;"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:47
+msgid "Comments are closed."
+msgstr ""
+
+#: comments.php:50
+msgid "Comments"
+msgstr ""
+
+#: components/content-none.php:11
+msgid "Sorry, nothing matched your search terms. Please try again with different keywords."
+msgstr ""
+
+#: components/content-none.php:14
+msgid "Nothing found"
+msgstr ""
+
+#: components/content-none.php:15
+msgid "It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps searching can help."
+msgstr ""
+
+#: components/content-page.php:23
+msgid "Page sections"
+msgstr ""
+
+#: components/content-single.php:32
+msgid "Post pages"
+msgstr ""
+
+#: components/content-single.php:43
+msgid "Tags:"
+msgstr ""
+
+#: footer.php:19
+msgid "Footer"
+msgstr ""
+
+#. translators: 1: current year, 2: site name.
+#: footer.php:38
+#, php-format
+msgid "&copy; %1$s %2$s"
+msgstr ""
+
+#: header.php:25
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:47
+msgid "Primary"
+msgstr ""
+
+#: header.php:50
+msgid "Menu"
+msgstr ""
+
+#: inc/blocks/register-block-category.php:21
+msgid "Page Headers"
+msgstr ""
+
+#: inc/blocks/register-block-category.php:25
+msgid "Sections"
+msgstr ""
+
+#: inc/blocks/register-block-category.php:29
+msgid "Components"
+msgstr ""
+
+#: inc/functions/get-sprite-svg.php:45
+msgid "An SVG icon name is required."
+msgstr ""
+
+#. translators: %s: post title, only visible to screen readers.
+#: inc/hooks/excerpt-more.php:25
+#, php-format
+msgid "Read more %s"
+msgstr ""
+
+#: inc/setup/setup.php:34
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/setup/setup.php:35
+msgid "Footer Menu"
+msgstr ""
+
+#: inc/setup/theme-settings.php:54
+#: inc/setup/theme-settings.php:55
+msgid "Theme Settings"
+msgstr ""
+
+#: inc/setup/theme-settings.php:66
+msgid "Scripts"
+msgstr ""
+
+#: inc/setup/theme-settings.php:70
+msgid "Header scripts"
+msgstr ""
+
+#: inc/setup/theme-settings.php:73
+msgid "Printed unescaped before </head>. Only paste code from trusted sources."
+msgstr ""
+
+#: inc/setup/theme-settings.php:79
+msgid "Footer scripts"
+msgstr ""
+
+#: inc/setup/theme-settings.php:82
+msgid "Printed unescaped before </body>. Only paste code from trusted sources."
+msgstr ""
+
+#: inc/setup/widgets-init.php:17
+msgid "Sidebar 1"
+msgstr ""
+
+#. translators: %s: sidebar name.
+#: inc/setup/widgets-init.php:26
+#, php-format
+msgid "Widget area for %s"
+msgstr ""
+
+#: inc/template-tags/print-numeric-pagination.php:29
+msgid "Previous page"
+msgstr ""
+
+#: inc/template-tags/print-numeric-pagination.php:30
+msgid "Next page"
+msgstr ""
+
+#: inc/template-tags/print-numeric-pagination.php:31
+msgid "Page"
+msgstr ""
+
+#: inc/template-tags/print-numeric-pagination.php:43
+msgid "Posts pagination"
+msgstr ""
+
+#. translators: %s: post author.
+#: inc/template-tags/print-posted-on.php:33
+#, php-format
+msgid "by %s"
+msgstr ""
+
+#: index.php:23
+msgid "Latest posts"
+msgstr ""
+
+#. translators: %s: search query.
+#: search.php:19
+#, php-format
+msgid "Search results for: %s"
+msgstr ""
+
+#: single.php:22
+msgid "Previous:"
+msgstr ""
+
+#: single.php:23
+msgid "Next:"
+msgstr ""
+
+#: src/blocks/acf-section/render.php:45
+msgid "Add a heading and text in the block settings."
+msgstr ""
+
+#: src/blocks/callout/edit.js:10
+msgid "Write the callout message…"
+msgstr ""
+
+#: src/blocks/acf-section/block.json
+msgctxt "block title"
+msgid "Section (ACF)"
+msgstr ""
+
+#: src/blocks/acf-section/block.json
+msgctxt "block description"
+msgid "A full-width section with a heading and text, rendered with an ACF PHP template."
+msgstr ""
+
+#: src/blocks/acf-section/block.json
+msgctxt "block keyword"
+msgid "section"
+msgstr ""
+
+#: src/blocks/acf-section/block.json
+msgctxt "block keyword"
+msgid "acf"
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block title"
+msgid "Callout"
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block description"
+msgid "Highlights a short message. Built with React in the editor and rendered with PHP."
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block keyword"
+msgid "notice"
+msgstr ""
+
+#: src/blocks/callout/block.json
+msgctxt "block keyword"
+msgid "highlight"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Purple"
+msgstr ""
+
+#: theme.json
+msgctxt "Duotone name"
+msgid "Black"
+msgstr ""
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "To Purple"
+msgstr ""
+
+#: theme.json
+msgctxt "Gradient name"
+msgid "From Purple"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "20px"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "30px"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "40px"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "50px"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "100px"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""

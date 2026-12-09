@@ -1,26 +1,21 @@
-# Included `PHP` Files
+# Included PHP files
 
-Use the `/inc` directory to declare any theme functionality. All files in this directory are imported inside of `functions.php`.
-
-## Directories
-
-The `/inc` directory is organized into sub-directories based on the functionality/purpose of the code. These directories can be modified as needed, but the following structure is recommended:
+`functions.php` loads every `.php` file in these directories (alphabetically). Files only declare functions and register hooks, so the order between files does not matter. A missing directory is skipped.
 
 ```text
 inc/
-└─── functions/     (general functions that don't fit into any other directory)
-└─── hooks/         (theme hooks)
-└─── post-types/    (theme post type registrations & functions)
-└─── scaffolding/   (theme scaffolding functions)
-└─── setup/         (functions relating to the theme setup)
-└─── shortcodes/    (shortcode registrations)
-└─── template-tags/ (functions that render markup for use in theme templates)
-└─── README.md
+├── blocks/         Block registration, allowed blocks, categories and core block filters
+├── functions/      Helpers that return values (no output)
+├── hooks/          Filters and actions (Open Graph, comments, security, SVG uploads, ...)
+├── post-layouts/   Custom post types and taxonomies
+├── setup/          Theme setup, asset loading, widgets, Customizer, Theme Settings
+├── shortcodes/     Shortcodes
+└── template-tags/  Functions that print markup for templates
 ```
 
-## Filenames
+## Conventions
 
-As a general rule, each `.php` file should contain a single function/action which should match the name of the file (replacing underscores with hyphens in the filename).
-
-For example, `function demo_function() {...}` would be declared in a file named `demo-function.php` and stored inside an appropriate `/inc` sub-directory.
-
+- One function (plus the hook that registers it) per file. The file name matches the function name without the `jaws_` prefix, e.g. `jaws_print_posted_on()` lives in `template-tags/print-posted-on.php`.
+- Prefix every global function, hook name and handle with `jaws` (PHPCS enforces this).
+- Use named functions for hooks so they can be removed with `remove_filter()` / `remove_action()`.
+- Escape on output. Functions that return markup document whether it is already escaped.
