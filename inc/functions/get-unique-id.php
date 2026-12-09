@@ -1,5 +1,11 @@
 <?php
 /**
+ * Unique ID helper.
+ *
+ * @package jaws
+ */
+
+/**
  * Get Unique ID.
  *
  * @param string $prefix Prefix for the unique ID.

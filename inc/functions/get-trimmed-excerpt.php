@@ -1,5 +1,11 @@
 <?php
 /**
+ * Excerpt trimming.
+ *
+ * @package jaws
+ */
+
+/**
  * Limit the excerpt length.
  *
  * @param array $args Parameters include length and more.

@@ -1,19 +1,23 @@
 <?php
 /**
- * Get Asset URL
+ * Relative asset URLs.
  *
- * NOTE: explode is weird here, why not str_replace to be more clear?
- *
- * @param   array $path   Path of URL.
- *
- * @return  string  Relative URL
+ * @package jaws
  */
-function jaws_get_asset_relative_url( $path ) {
 
-	$relative_url = $path;
-	$relative_url = explode( site_url(), $relative_url )[1];
-	$relative_url = ltrim( $relative_url, '/' );
+/**
+ * Convert an absolute URL on this site to a path relative to the site root.
+ *
+ * @param string $url Absolute URL.
+ *
+ * @return string Relative URL without a leading slash, or the original value when it is not a URL on this site.
+ */
+function jaws_get_asset_relative_url( $url ) {
+	$site_url = untrailingslashit( site_url() );
 
-	return $relative_url;
+	if ( ! str_starts_with( (string) $url, $site_url ) ) {
+		return (string) $url;
+	}
 
+	return ltrim( substr( $url, strlen( $site_url ) ), '/' );
 }

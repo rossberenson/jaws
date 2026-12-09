@@ -1,5 +1,11 @@
 <?php
 /**
+ * HTML attribute helpers.
+ *
+ * @package jaws
+ */
+
+/**
  * Output html tag attributes
  *
  * @param   array $attr  Array of Attributes - class, aria, id.
@@ -19,12 +25,10 @@ function jaws_get_attributes( $attr = array() ) {
 		}
 		if ( ! empty( $value ) || is_numeric( $value ) ) {
 			$return[] = esc_attr( $key ) . '="' . esc_attr( $value ) . '"';
-		} else {
-			if ( 'alt' === $key ) {
+		} elseif ( 'alt' === $key ) {
 				$return[] = esc_attr( $key ) . '=""';
-			} else {
-				$return[] = esc_attr( $key );
-			}
+		} else {
+			$return[] = esc_attr( $key );
 		}
 	}
 

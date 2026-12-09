@@ -1,47 +1,31 @@
 <?php
 /**
- * Get Parent Block
+ * Find a block's parent.
  *
- * @param   interger $post_id         Post ID.
- * @param   array    $context         Block Context.
- * @param   blockID  $child_block_id  ID of the block.
+ * @package jaws
+ */
+
+/**
+ * Get the name of the top-level block that contains an ACF block.
  *
- * @return  string                   Parent Block
+ * @param int    $post_id        Post ID.
+ * @param array  $context        Block context.
+ * @param string $child_block_id ACF block ID of the child block.
+ *
+ * @return string|null|false Parent block name, null when not found, false when the post has no blocks.
  */
 function jaws_get_block_parent( $post_id, $context, $child_block_id = '' ) {
-
-	// If the post object doesn't even have any blocks, abort early and return false.
 	if ( ! has_blocks( $post_id ) ) {
 		return false;
 	}
 
-	// Get our blocks from the post content of the post we're interested in.
-	$post_blocks = parse_blocks( get_the_content( '', false, $post_id ) );
-
-	$parent_block = null;
-
-	// Loop through all the blocks.
-	foreach ( $post_blocks as $block ) {
-		// Detect blocks that have inner blocks.
-		$inner_blocks = $block['innerBlocks'] ?? false;
-
-		// Continue if there are inner blocks only.
-		if ( ! $inner_blocks ) {
-			continue;
-		}
-
-		// Loop through the inner blocks looking for the matching ID.
-		// Once found, tell us the parent block!
-		foreach ( $inner_blocks as $inner_block ) {
-			// Generate block ID.
-			$block_id = jaws_generate_block_id( $inner_block['attrs'], $context );
-
-			if ( $block_id === $child_block_id ) {
-				$parent_block = $block['blockName'];
-				break;
+	foreach ( parse_blocks( get_post_field( 'post_content', $post_id ) ) as $block ) {
+		foreach ( $block['innerBlocks'] ?? [] as $inner_block ) {
+			if ( jaws_generate_block_id( $inner_block['attrs'], $context ) === $child_block_id ) {
+				return $block['blockName'];
 			}
 		}
 	}
 
-	return $parent_block;
+	return null;
 }

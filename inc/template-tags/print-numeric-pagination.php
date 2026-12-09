@@ -1,38 +1,47 @@
 <?php
 /**
- * Displays numeric pagination on archive pages.
+ * Numeric pagination.
  *
- * @param array    $args  Array of params to customize output.
- * @param WP_Query $query The Query object; only passed if a custom WP_Query is used.
+ * @package jaws
+ */
+
+/**
+ * Display numeric pagination on archive pages.
+ *
+ * @param array         $args  Optional. Arguments for paginate_links().
+ * @param WP_Query|null $query Optional. A custom WP_Query; defaults to the main query.
+ *
+ * @return void
  */
 function jaws_print_numeric_pagination( $args = [], $query = null ) {
-	if ( ! $query ) {
+	if ( ! $query instanceof WP_Query ) {
 		global $wp_query;
 		$query = $wp_query;
 	}
 
-	// Make the pagination work on custom query loops.
-	$total_pages = isset( $query->max_num_pages ) ? $query->max_num_pages : 1;
+	$total_pages = isset( $query->max_num_pages ) ? (int) $query->max_num_pages : 1;
 
-	// Set defaults.
+	if ( $total_pages < 2 ) {
+		return;
+	}
+
 	$defaults = [
-		'prev_text' => '&laquo;',
-		'next_text' => '&raquo;',
-		'mid_size'  => 4,
-		'total'     => $total_pages,
+		'prev_text'          => '<span aria-hidden="true">&laquo;</span><span class="screen-reader-text">' . esc_html__( 'Previous page', 'jaws' ) . '</span>',
+		'next_text'          => '<span aria-hidden="true">&raquo;</span><span class="screen-reader-text">' . esc_html__( 'Next page', 'jaws' ) . '</span>',
+		'before_page_number' => '<span class="screen-reader-text">' . esc_html__( 'Page', 'jaws' ) . ' </span>',
+		'mid_size'           => 2,
+		'total'              => $total_pages,
+		'type'               => 'list',
 	];
 
-	// Parse args.
-	$args = wp_parse_args( $args, $defaults );
+	$links = paginate_links( wp_parse_args( $args, $defaults ) );
 
-	if ( null === paginate_links( $args ) ) {
+	if ( empty( $links ) ) {
 		return;
 	}
 	?>
-
-	<nav class="pagination-container" aria-label="<?php esc_attr_e( 'numeric pagination', 'text-domain' ); ?>">
-		<?php echo paginate_links( $args ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- XSS OK. ?>
+	<nav class="pagination" aria-label="<?php esc_attr_e( 'Posts pagination', 'jaws' ); ?>">
+		<?php echo wp_kses_post( $links ); ?>
 	</nav>
-
 	<?php
 }

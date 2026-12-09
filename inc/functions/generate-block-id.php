@@ -1,20 +1,22 @@
 <?php
 /**
- * Get ACF Block ID
+ * ACF block IDs.
  *
- * @param   array $attrs   Block Attributes.
- * @param   array $context Block Context.
+ * @package jaws
+ */
+
+/**
+ * Get the ACF block ID for a block.
  *
- * @return  string                   Block ID
+ * @param array $attrs   Block attributes.
+ * @param array $context Block context.
+ *
+ * @return string Block ID, or an empty string when ACF is not active.
  */
 function jaws_generate_block_id( $attrs, $context ) {
+	if ( ! function_exists( 'acf_get_block_id' ) ) {
+		return '';
+	}
 
-	if ( ! function_exists( 'acf_get_block_id' ) ) :
-		return;
-	endif;
-
-	$block_id = 'block_' . acf_get_block_id( $attrs, $context );
-
-	return $block_id;
-
+	return 'block_' . acf_get_block_id( $attrs, $context );
 }

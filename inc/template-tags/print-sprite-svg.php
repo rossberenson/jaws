@@ -1,40 +1,19 @@
 <?php
 /**
- * Display SVG from svg sprite.
+ * Print an icon from the SVG sprite.
  *
- * @param array $args The parameters needed to get the SVG.
+ * @package jaws
+ */
+
+/**
+ * Print an icon from the SVG sprite.
+ *
+ * @see jaws_get_sprite_svg() for the accepted arguments.
+ *
+ * @param array $args Icon arguments.
+ *
+ * @return void
  */
 function jaws_print_sprite_svg( $args = [] ) {
-	$kses_defaults = wp_kses_allowed_html( 'post' );
-
-	$svg_args = [
-		'svg'   => [
-			'class'           => true,
-			'aria-hidden'     => true,
-			'aria-labelledby' => true,
-			'role'            => true,
-			'xmlns'           => true,
-			'width'           => true,
-			'height'          => true,
-			'viewbox'         => true, // <= Must be lower case!
-			'color'           => true,
-			'stroke-width'    => true,
-		],
-		'g'     => [ 'color' => true ],
-		'title' => [
-			'title' => true,
-			'id'    => true,
-		],
-		'path'  => [
-			'd'     => true,
-			'color' => true,
-		],
-		'use'   => [
-			'xlink:href' => true,
-		],
-	];
-
-	$allowed_tags = array_merge( $kses_defaults, $svg_args );
-
-	echo wp_kses( jaws_get_sprite_svg( $args ), $allowed_tags );
+	echo jaws_kses_svg( jaws_get_sprite_svg( $args ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized by jaws_kses_svg().
 }

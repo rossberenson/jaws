@@ -1,101 +1,86 @@
 <?php
 /**
- * Return SVG markup.
+ * Build SVG sprite markup.
  *
- * @param array $args The parameters needed to display the SVG from the svg sprite.
+ * @package jaws
+ */
+
+/**
+ * Return the markup for an icon from the SVG sprite.
  *
- * @return string Error string or SVG markup.
+ * Icons are decorative (aria-hidden) unless a `title` is passed, in which case
+ * the SVG is exposed as an image labelled by its title (and description).
+ *
+ * @param array $args {
+ *     Icon arguments.
+ *
+ *     @type string     $icon         Required. Icon name (the SVG filename in src/images/icons without extension).
+ *     @type string     $title        Optional. Accessible name. Omit for decorative icons.
+ *     @type string     $desc         Optional. Accessible description. Requires $title.
+ *     @type string     $color        Optional. Value for the `color` attribute.
+ *     @type string|int $stroke-width Optional. Stroke width.
+ *     @type string|int $height       Optional. Height.
+ *     @type string|int $width        Optional. Width.
+ * }
+ *
+ * @return string SVG markup, or an empty string when no icon is given.
  */
 function jaws_get_sprite_svg( $args = [] ) {
-	// Make sure $args are an array.
-	if ( empty( $args ) ) {
-		return esc_attr__( 'Please define default parameters in the form of an array.', 'text-domain' );
+	$args = wp_parse_args(
+		$args,
+		[
+			'icon'         => '',
+			'title'        => '',
+			'desc'         => '',
+			'color'        => '',
+			'stroke-width' => '',
+			'height'       => '',
+			'width'        => '',
+		]
+	);
+
+	$icon = sanitize_html_class( $args['icon'] );
+
+	if ( '' === $icon ) {
+		_doing_it_wrong( __FUNCTION__, esc_html__( 'An SVG icon name is required.', 'jaws' ), '1.0.0' );
+		return '';
 	}
 
-	// Define an icon.
-	if ( false === array_key_exists( 'icon', $args ) ) {
-		return esc_attr__( 'Please define an SVG icon filename.', 'text-domain' );
-	}
-
-	// Set defaults.
-	$defaults = [
-		'color'        => '',
-		'icon'         => '',
-		'title'        => '',
-		'desc'         => '',
-		'stroke-width' => '',
-		'height'       => '',
-		'width'        => '',
+	$attributes = [
+		'class' => 'icon icon-' . $icon,
 	];
 
-	// Parse args.
-	$args = wp_parse_args( $args, $defaults );
-
-	// Figure out which title to use.
-	$block_title = ( $args['title'] ) ? $args['title'] : $args['icon'];
-
-	// Generate random IDs for the title and description.
-	$random_number  = wp_rand( 0, 99999 );
-	$block_title_id = 'title-' . sanitize_title( $block_title ) . '-' . $random_number;
-	$desc_id        = 'desc-' . sanitize_title( $block_title ) . '-' . $random_number;
-
-	// Set ARIA.
-	$aria_hidden     = ' aria-hidden="true"';
-	$aria_labelledby = '';
-
-	if ( $args['title'] && $args['desc'] ) {
-		$aria_labelledby = ' aria-labelledby="' . $block_title_id . ' ' . $desc_id . '"';
-		$aria_hidden     = '';
+	foreach ( [ 'color', 'stroke-width', 'height', 'width' ] as $key ) {
+		if ( '' !== (string) $args[ $key ] ) {
+			$attributes[ $key ] = $args[ $key ];
+		}
 	}
 
-	// Set SVG parameters.
-	$color        = ( $args['color'] ) ? ' color="' . $args['color'] . '"' : '';
-	$stroke_width = ( $args['stroke-width'] ) ? ' stroke-width="' . $args['stroke-width'] . '"' : '';
-	$height       = ( $args['height'] ) ? ' height="' . $args['height'] . '"' : '';
-	$width        = ( $args['width'] ) ? ' width="' . $args['width'] . '"' : '';
+	$inner = '';
 
-	// Start a buffer...
-	ob_start();
-	?>
+	if ( $args['title'] ) {
+		$id         = wp_unique_id( 'icon-' . $icon . '-' );
+		$labelledby = $id . '-title';
+		$inner     .= '<title id="' . esc_attr( $id . '-title' ) . '">' . esc_html( $args['title'] ) . '</title>';
 
-	<svg
-	<?php
-		echo esc_attr( $height ?? false );
-		echo esc_attr( $width ?? false );
-		echo esc_attr( $color ?? false );
-		echo esc_attr( $stroke_width ?? false );
-	?>
-		class="icon <?php echo esc_attr( $args['icon'] ); ?>"
-	<?php
-		echo esc_attr( $aria_hidden ?? false );
-		echo esc_attr( $aria_labelledby ?? false );
-	?>
-		role="img">
-		<title id="<?php echo esc_attr( $block_title_id ); ?>">
-			<?php echo esc_html( $block_title ); ?>
-		</title>
+		if ( $args['desc'] ) {
+			$labelledby .= ' ' . $id . '-desc';
+			$inner      .= '<desc id="' . esc_attr( $id . '-desc' ) . '">' . esc_html( $args['desc'] ) . '</desc>';
+		}
 
-		<?php
-		// Display description if available.
-		if ( $args['desc'] ) :
-			?>
-			<desc id="<?php echo esc_attr( $desc_id ); ?>">
-				<?php echo esc_html( $args['desc'] ); ?>
-			</desc>
-		<?php endif; ?>
+		$attributes['role']            = 'img';
+		$attributes['aria-labelledby'] = $labelledby;
+	} else {
+		$attributes['aria-hidden'] = 'true';
+		$attributes['focusable']   = 'false';
+	}
 
-		<?php
-		// Use absolute path in the Customizer so that icons show up in there.
-		if ( is_admin() ) :
-			?>
-			<use xlink:href="<?php echo esc_url( get_parent_theme_file_uri( '/build/images/icons/sprite.svg#' . esc_html( $args['icon'] ) ) ); ?>"></use>
-		<?php else : ?>
-			<use xlink:href="#<?php echo esc_html( $args['icon'] ); ?>"></use>
-		<?php endif; ?>
+	// The sprite is inlined on the front end; the editor/admin reference the file directly.
+	$href = is_admin()
+		? get_theme_file_uri( 'build/images/icons/sprite.svg' ) . '#' . $icon
+		: '#' . $icon;
 
-	</svg>
+	$inner .= '<use href="' . esc_url( $href ) . '"></use>';
 
-	<?php
-	// Get the buffer and return.
-	return ob_get_clean();
+	return '<svg ' . jaws_get_attributes( $attributes ) . '>' . $inner . '</svg>';
 }

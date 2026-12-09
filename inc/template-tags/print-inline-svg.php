@@ -1,22 +1,40 @@
 <?php
 /**
- * Print a safe svg inline.
+ * Print an SVG file inline.
  *
- * @param string $path     The path of the SVG you want to load.
- * @param bool   $get      Get the data or not.
+ * @package jaws
+ */
+
+/**
+ * Print an SVG from the theme inline.
  *
- * @return string The content of the SVG you want to load.
+ * Only .svg files inside the theme directory can be printed, and the markup is
+ * passed through jaws_kses_svg() so a compromised or user-supplied file cannot
+ * inject scripts or event handlers.
+ *
+ * @param string $path Absolute path, or a path relative to the theme root (e.g. 'build/images/logo.svg').
+ *
+ * @return void
  */
 function jaws_print_inline_svg( $path ) {
+	$theme_dir = wp_normalize_path( get_template_directory() );
 
-	// Check the SVG file exists.
-	if ( file_exists( $path ) ) {
-		// Load and return the contents of the file.
-
-		// phpcs:ignore
-		echo file_get_contents( $path );
+	if ( ! path_is_absolute( $path ) ) {
+		$path = $theme_dir . '/' . ltrim( $path, '/' );
 	}
 
-	// Return a blank string if we can't find the file.
-	return '';
+	$real_path = realpath( $path );
+
+	if (
+		! $real_path
+		|| 'svg' !== strtolower( pathinfo( $real_path, PATHINFO_EXTENSION ) )
+		|| ! str_starts_with( wp_normalize_path( $real_path ), trailingslashit( $theme_dir ) )
+	) {
+		return;
+	}
+
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+	$svg = file_get_contents( $real_path );
+
+	echo jaws_kses_svg( $svg ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized by jaws_kses_svg().
 }

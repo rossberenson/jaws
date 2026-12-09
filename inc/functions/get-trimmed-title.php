@@ -1,5 +1,11 @@
 <?php
 /**
+ * Title trimming.
+ *
+ * @package jaws
+ */
+
+/**
  * Trim the title length.
  *
  * @param array $args Parameters include length and more.

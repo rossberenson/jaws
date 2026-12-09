@@ -1,37 +1,29 @@
 <?php
 /**
- * Get field from another page / post block.
+ * Read an ACF field stored in another post's block.
  *
- * @param   string $field_name ACF Field Name.
- * @param   number $post_id Post ID.
- * @param   string $block_name Block Name.
+ * @package jaws
+ */
+
+/**
+ * Get a field value saved in the first matching block of another post.
  *
- * @return  mixed Value of $selector
+ * @param string $field_name ACF field name.
+ * @param int    $post_id    Post ID.
+ * @param string $block_name Block name, e.g. 'jaws/acf-example'.
+ *
+ * @return mixed Field value, or false when the block or field is not found.
  */
 function jaws_get_field_from_block( $field_name, $post_id, $block_name ) {
-	// If the post object doesn't even have any blocks, abort early and return false.
 	if ( ! has_blocks( $post_id ) ) {
 		return false;
 	}
 
-	// Get our blocks from the post content of the post we're interested in.
-	$post_blocks = parse_blocks( get_the_content( '', false, $post_id ) );
-
-	// Loop through all the blocks.
-	foreach ( $post_blocks as $block ) {
-
-		// Only look at the block if it matches the $block_id.
+	foreach ( parse_blocks( get_post_field( 'post_content', $post_id ) ) as $block ) {
 		if ( isset( $block['blockName'] ) && $block_name === $block['blockName'] ) {
-
-			if ( isset( $block['attrs']['data'][ $field_name ] ) ) {
-				return $block['attrs']['data'][ $field_name ];
-			} else {
-				break;  // If we found our block but didn't find the selector, abort the loop.
-			}
+			return $block['attrs']['data'][ $field_name ] ?? false;
 		}
 	}
 
-	// If we got here, we either didn't find the block by ID or we didn't find the selector by name.
 	return false;
-
 }

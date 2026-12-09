@@ -1,28 +1,29 @@
 <?php
 /**
- * Returns an array of ACF fields.
+ * ACF field helpers.
  *
- * TO DOS: If only one field, return the value directly instead of an array?
+ * @package jaws
+ */
+
+/**
+ * Get several ACF field values at once.
  *
- * @author Adam Bates <adam.bates@webdevstudios.com>
+ * @param string[]        $fields Field names, e.g. [ 'heading', 'content' ].
+ * @param int|string|bool $id     Optional. Post ID, 'options', or an ACF block ID ($block['id']). Defaults to the current post.
  *
- * @param array $fields Array of field names ie: [ 'section_title', 'section_teaser', 'bait', 'fish' ].
- * @param int   $id (optional) ID of the post or of the block ($block[id]).
- *
- * @return array|false
+ * @return array|false Field values keyed by name, or false when ACF is not active.
  */
 function jaws_get_acf_fields( $fields = [], $id = false ) {
-
-	if ( ! function_exists( 'get_field' ) ) :
+	if ( ! function_exists( 'get_field' ) ) {
 		return false;
-	endif;
+	}
 
-	$id            = $id ? $id : get_the_ID();
-	$return_fields = [];
-	foreach ( $fields as $field ) :
-		$value                   = get_field( $field, $id );
-		$return_fields[ $field ] = $value;
-	endforeach;
+	$id     = $id ? $id : get_the_ID();
+	$values = [];
 
-	return $return_fields;
+	foreach ( (array) $fields as $field ) {
+		$values[ $field ] = get_field( $field, $id );
+	}
+
+	return $values;
 }

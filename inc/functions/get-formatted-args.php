@@ -1,5 +1,11 @@
 <?php
 /**
+ * Argument merging for template elements.
+ *
+ * @package jaws
+ */
+
+/**
  * Merges the element defaults with the passed args.
  *
  * @param array $defaults Array of default settings for the element.
@@ -8,19 +14,16 @@
  * @return array
  */
 function jaws_get_formatted_args( $defaults, $args = [] ) {
-
-	// Set the 'class' array key if it doesn't exist.
-	$args['class'] = array_key_exists( 'class', $args ) ? $args['class'] : [];
+	$default_classes = (array) ( $defaults['class'] ?? [] );
+	$classes         = $args['class'] ?? [];
 
 	// Allow class to be passed as a string or an array.
-	$args['class'] = ( $args['class'] && ! is_array( $args['class'] ) ) ? explode( ' ', $args['class'] ) : $args['class'];
+	if ( is_string( $classes ) ) {
+		$classes = preg_split( '/\s+/', trim( $classes ), -1, PREG_SPLIT_NO_EMPTY );
+	}
 
-	// Merge with defaults.
-	$classes = is_array( $args['class'] ) ? array_merge( $defaults['class'], $args['class'] ) : $defaults['class'];
-
-	$formatted_args = wp_parse_args( $args, $defaults );
-
-	$formatted_args['class'] = $classes;
+	$formatted_args          = wp_parse_args( $args, $defaults );
+	$formatted_args['class'] = array_merge( $default_classes, (array) $classes );
 
 	return $formatted_args;
 }

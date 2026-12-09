@@ -1,17 +1,21 @@
 <?php
 /**
- * Get the value if the key in the array exists.
+ * Safe array access.
  *
- * NOTE: we don't need this function,
- * unless we want to expand it's functionality
- * coalescing operators solve the need for this
- *
- * @param   array  $array   Array.
- * @param   string $key     Key.
- * @param   string $default Default value if key doesn't exist.
- *
- * @return  mixed         Value
+ * @package jaws
  */
-function jaws_maybe_get( $array = array(), $key = 0, $default = null ) {
-	return isset( $array[ $key ] ) ? $array[ $key ] : $default;
+
+/**
+ * Get a value from an array if the key exists.
+ *
+ * Kept for backwards compatibility; prefer `$array[ $key ] ?? $default_value`.
+ *
+ * @param array      $data          Array to read from.
+ * @param string|int $key           Key.
+ * @param mixed      $default_value Value returned when the key does not exist.
+ *
+ * @return mixed
+ */
+function jaws_maybe_get( $data = [], $key = 0, $default_value = null ) {
+	return $data[ $key ] ?? $default_value;
 }
