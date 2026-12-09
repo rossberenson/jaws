@@ -1,51 +1,49 @@
 <?php
 /**
- * Wrap core embed.
+ * Wrap core embeds in a .video-container element.
  *
- * @param string $block_content The content of the block (what will render).
- * @param string $block         The block's name.
+ * @package jaws
  */
-add_filter( 'render_block', function($block_content, $block) {
-	if ( ! has_blocks() ) {
+
+/**
+ * Wrap core/embed output and optionally append query args to the iframe src.
+ *
+ * Player query args (for example `controls=0`) are opt-in through the
+ * `jaws_embed_query_args` filter. Hiding controls by default prevents keyboard
+ * and screen reader users from pausing media.
+ *
+ * @param string $block_content Rendered block content.
+ * @param array  $block         Parsed block.
+ *
+ * @return string Block content.
+ */
+function jaws_wrap_core_embed( $block_content, $block ) {
+	if ( 'core/embed' !== $block['blockName'] || '' === trim( $block_content ) ) {
 		return $block_content;
 	}
 
-	$blocks_to_wrap = [
-		'core/embed',
-	];
+	/**
+	 * Filters query args appended to embedded iframe URLs.
+	 *
+	 * @param array $query_args Query args, e.g. [ 'controls' => 0 ].
+	 * @param array $block      Parsed block.
+	 */
+	$query_args = apply_filters( 'jaws_embed_query_args', [], $block );
 
-	foreach ( $blocks_to_wrap as $block_name ) {
-		if ( $block_name === $block['blockName'] ) {
+	if ( $query_args ) {
+		$processor = new WP_HTML_Tag_Processor( $block_content );
 
-			$iframe = $block_content;
+		while ( $processor->next_tag( 'iframe' ) ) {
+			$src = $processor->get_attribute( 'src' );
 
-			if ( $iframe ) {
-				preg_match( '/src="(.+?)"/', $iframe, $matches );
-				$src = $matches[1];
-
-				$params = array(
-					'controls' => 0,
-				// 'hd'        => 1,
-				// 'autohide'  => 1,
-				// 'autopause' => 1,
-				);
-
-				$new_src = add_query_arg( $params, $src );
-				$iframe  = str_replace( $src, $new_src, $iframe );
-
-				// Add extra attributes to iframe HTML.
-				$attributes    = 'frameborder="0"';
-				$block_content = str_replace( '></iframe>', ' ' . $attributes . '></iframe>', $iframe );
-
-				$html  = '<div class="video-container wp-block-core-embed">';
-				$html .= $block_content;
-				$html .= '</div>';
-
-				$block_content = $html;
-
+			if ( is_string( $src ) && '' !== $src ) {
+				$processor->set_attribute( 'src', add_query_arg( $query_args, $src ) );
 			}
 		}
+
+		$block_content = $processor->get_updated_html();
 	}
 
-	return $block_content;
-}, 10, 2 );
+	return '<div class="video-container wp-block-core-embed">' . $block_content . '</div>';
+}
+add_filter( 'render_block', 'jaws_wrap_core_embed', 10, 2 );

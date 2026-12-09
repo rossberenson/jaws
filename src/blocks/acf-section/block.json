@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jaws/acf-section",
+	"title": "Section (ACF)",
+	"category": "jaws-sections",
+	"icon": "align-wide",
+	"description": "A full-width section with a heading and text, rendered with an ACF PHP template.",
+	"keywords": [ "section", "acf" ],
+	"textdomain": "jaws",
+	"supports": {
+		"align": [ "wide", "full" ],
+		"anchor": true,
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"customClassName": true,
+		"html": false,
+		"mode": false
+	},
+	"attributes": {
+		"align": {
+			"type": "string",
+			"default": "full"
+		}
+	},
+	"example": {
+		"attributes": {
+			"mode": "preview",
+			"data": {
+				"heading": "Section heading",
+				"content": "Supporting text for the section."
+			}
+		}
+	},
+	"acf": {
+		"mode": "preview",
+		"renderTemplate": "render.php"
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css"
+}

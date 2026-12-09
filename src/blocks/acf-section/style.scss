@@ -1,0 +1,12 @@
+// Front end and editor styles for the ACF Section block.
+
+.jaws-acf-section {
+	padding-block: var(--section-padding-top) var(--section-padding-bottom);
+	padding-inline: var(--site-gutter, 1.25rem);
+	position: relative;
+}
+
+.jaws-acf-section__inner {
+	margin-inline: auto;
+	max-width: var(--wp--style--global--content-size, 1142px);
+}

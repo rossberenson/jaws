@@ -1,0 +1,14 @@
+// Front end and editor styles for the Callout block.
+
+.jaws-callout {
+	border-inline-start: 4px solid currentcolor;
+	padding: 1rem 1.25rem;
+
+	> :first-child {
+		margin-top: 0;
+	}
+
+	> :last-child {
+		margin-bottom: 0;
+	}
+}

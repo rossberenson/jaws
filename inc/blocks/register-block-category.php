@@ -1,25 +1,41 @@
 <?php
 /**
- * Registers block categories with Gutenberg.
+ * Register the theme's block categories.
+ *
+ * @package jaws
  */
 
-add_filter(
-	'block_categories_all',
-	function( $categories ) {
+/**
+ * Add the theme's block categories, used by the "category" key in block.json.
+ *
+ * @param array[] $categories Registered categories.
+ *
+ * @return array[] Categories.
+ */
+function jaws_register_block_categories( $categories ) {
+	$existing = wp_list_pluck( $categories, 'slug' );
 
-		$categories[] = array(
-			'slug'  => 'clientName-page-headers',
-			'title' => 'ClientName Page Headers',
-		);
-		$categories[] = array(
-			'slug'  => 'clientName-sections',
-			'title' => 'ClientName Sections',
-		);
-		$categories[] = array(
-			'slug'  => 'clientName-components',
-			'title' => 'ClientName Components',
-		);
+	$theme_categories = [
+		[
+			'slug'  => 'jaws-page-headers',
+			'title' => __( 'Page Headers', 'jaws' ),
+		],
+		[
+			'slug'  => 'jaws-sections',
+			'title' => __( 'Sections', 'jaws' ),
+		],
+		[
+			'slug'  => 'jaws-components',
+			'title' => __( 'Components', 'jaws' ),
+		],
+	];
 
-		return $categories;
+	foreach ( $theme_categories as $category ) {
+		if ( ! in_array( $category['slug'], $existing, true ) ) {
+			$categories[] = $category;
+		}
 	}
-);
+
+	return $categories;
+}
+add_filter( 'block_categories_all', 'jaws_register_block_categories' );

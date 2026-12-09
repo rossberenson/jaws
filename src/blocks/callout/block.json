@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "jaws/callout",
+	"title": "Callout",
+	"category": "jaws-components",
+	"icon": "megaphone",
+	"description": "Highlights a short message. Built with React in the editor and rendered with PHP.",
+	"keywords": [ "notice", "highlight" ],
+	"textdomain": "jaws",
+	"supports": {
+		"anchor": true,
+		"align": [ "wide" ],
+		"color": {
+			"background": true,
+			"text": true
+		},
+		"html": false,
+		"spacing": {
+			"padding": true
+		}
+	},
+	"example": {
+		"innerBlocks": [
+			{
+				"name": "core/paragraph",
+				"attributes": {
+					"content": "This is a callout."
+				}
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

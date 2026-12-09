@@ -1,26 +1,27 @@
 <?php
 /**
- * Load Blocks
+ * Register the theme's blocks.
+ *
+ * @package jaws
  */
 
 /**
- * Register Blocks
+ * Register every block found in build/blocks.
+ *
+ * Blocks that declare an "acf" key are skipped when ACF PRO's block API is not
+ * available, so the editor never shows a block that cannot render.
  *
  * @return void
  */
-function register_custom_blocks() {
-	$blocks = glob( get_template_directory() . '/build/blocks/*' );
+function jaws_register_blocks() {
+	foreach ( glob( get_theme_file_path( 'build/blocks/*/block.json' ) ) as $json_path ) {
+		$metadata = wp_json_file_decode( $json_path, [ 'associative' => true ] );
 
-	foreach ( $blocks as $block ) {
-		$json_path = $block . '/block.json';
-		if ( file_exists( $json_path ) ) {
-			$block_json = file_get_contents( $json_path );
-			$block_json = json_decode( $block_json );
-			$block_name = $block_json->name;
-			if ( $block_name && 'jaws/blockname' !== $block_name ) {
-				register_block_type( $json_path );
-			}
+		if ( isset( $metadata['acf'] ) && ! function_exists( 'acf_register_block_type' ) ) {
+			continue;
 		}
+
+		register_block_type( dirname( $json_path ) );
 	}
 }
-add_action( 'init', 'register_custom_blocks' );
+add_action( 'init', 'jaws_register_blocks' );

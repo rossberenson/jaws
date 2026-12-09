@@ -1,0 +1,34 @@
+{
+    "key": "group_jaws_acf_section",
+    "title": "Block: Section (ACF)",
+    "fields": [
+        {
+            "key": "field_jaws_acf_section_heading",
+            "label": "Heading",
+            "name": "heading",
+            "type": "text",
+            "required": 0
+        },
+        {
+            "key": "field_jaws_acf_section_content",
+            "label": "Content",
+            "name": "content",
+            "type": "textarea",
+            "rows": 4,
+            "new_lines": "",
+            "required": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "block",
+                "operator": "==",
+                "value": "jaws/acf-section"
+            }
+        ]
+    ],
+    "active": true,
+    "show_in_rest": 0,
+    "modified": 1796688000
+}

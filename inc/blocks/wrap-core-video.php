@@ -1,27 +1,25 @@
 <?php
 /**
- * Wrap core embed.
+ * Wrap core video elements in a .video-container element.
  *
- * @param string $block_content The content of the block (what will render).
- * @param string $block         The block's name.
+ * @package jaws
  */
-add_filter( 'render_block', function( $block_content, $block ) {
-	if ( ! has_blocks() ) {
+
+/**
+ * Wrap the <video> element of core/video blocks.
+ *
+ * @param string $block_content Rendered block content.
+ * @param array  $block         Parsed block.
+ *
+ * @return string Block content.
+ */
+function jaws_wrap_core_video( $block_content, $block ) {
+	if ( 'core/video' !== ( $block['blockName'] ?? null ) ) {
 		return $block_content;
 	}
 
-	$blocks_to_wrap = [
-		'core/video',
-	];
+	$wrapped = preg_replace( '/<video\b[^>]*>.*?<\/video>/s', '<div class="video-container">$0</div>', (string) $block_content );
 
-	foreach ( $blocks_to_wrap as $block_name ) {
-		if ( $block_name === $block['blockName'] ) {
-			// Find <video> tag and wrap it with <div> tag.
-			$html = preg_replace( '/<video\b[^>]*>(.*?)<\/video>/s', '<div class="video-container">$0</div>', $block_content );
-
-			$block_content = $html;
-		}
-	}
-
-	return $block_content;
-}, 10, 2 );
+	return is_string( $wrapped ) ? $wrapped : $block_content;
+}
+add_filter( 'render_block', 'jaws_wrap_core_video', 10, 2 );

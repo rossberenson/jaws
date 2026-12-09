@@ -1,21 +1,30 @@
 /**
- * Icon component that renders an SVG icon from the SVG Sprite.
- * @param {string} name - The name of the icon (should match the SVG ID).
- * @param {number} width - The width of the SVG icon.
- * @param {number} height - The height of the SVG icon.
- * @param {Object} rest - Additional props to be spread on the SVG element.
+ * Render an icon from the theme's SVG sprite (build/images/icons/sprite.svg).
+ *
+ * Icons are decorative by default. Pass `title` to expose the icon to
+ * assistive technology with an accessible name.
+ *
+ * @param {Object} props          Component props.
+ * @param {string} props.name     Icon name (the SVG filename without extension).
+ * @param {string} [props.title]  Accessible name. Omit for decorative icons.
+ * @param {number} [props.width]  Width.
+ * @param {number} [props.height] Height.
+ * @return {Element} SVG element.
  */
-export function Icon({ name, width, height, ...rest }) {
+export function Icon({ name, title, width, height, ...rest }) {
+	const a11yProps = title
+		? { role: 'img', 'aria-label': title }
+		: { 'aria-hidden': 'true', focusable: 'false' };
+
 	return (
 		<svg
 			{...rest}
-			className={`icon ${name}`}
+			{...a11yProps}
+			className={`icon icon-${name}`}
 			width={width}
 			height={height}
-			aria-hidden="true"
-			role="img"
 		>
-			<title id={`title-${name}`}>{name}</title>
+			{title && <title>{title}</title>}
 			<use href={`#${name}`} />
 		</svg>
 	);

@@ -1,35 +1,44 @@
 <?php
 /**
- * Wrap core blocks with a wp-block-* class.
+ * Wrap selected core blocks with a .wp-block-* element.
  *
- * Not all core blocks have these classes. This function will add these classes
- * to core blocks that don't have them.
+ * Paragraph, list, custom HTML and classic (freeform) blocks don't always
+ * render a wp-block-* class. The theme's SCSS targets these wrappers
+ * (e.g. `.wp-block-list ul`), so the content is wrapped in a <div>.
  *
- * @param string $block_content The content of the block (what will render).
- * @param string $block         The block's name.
+ * @package jaws
  */
-add_filter( 'render_block', function($block_content, $block) {
-	if ( ! has_blocks() ) {
+
+/**
+ * Wrap selected core blocks.
+ *
+ * @param string $block_content Rendered block content.
+ * @param array  $block         Parsed block.
+ *
+ * @return string Block content.
+ */
+function jaws_wrap_core_blocks( $block_content, $block ) {
+	if ( '' === trim( $block_content ) || ! has_blocks() ) {
 		return $block_content;
 	}
 
 	$blocks_to_wrap = [
-		// 'heading'   => 'core/heading',
-		'paragraph' => 'core/paragraph',
-		'html'      => 'core/html',
-		'list'      => 'core/list',
+		'core/paragraph' => 'paragraph',
+		'core/html'      => 'html',
+		'core/list'      => 'list',
 	];
 
-	foreach ( $blocks_to_wrap as $block_class => $block_name ) {
-		if ( $block_name === $block['blockName'] ) {
-			$block_content = '<span class="wp-block-' . $block_class . '">' . $block_content . '</span>';
-		}
+	$name = $block['blockName'];
+
+	if ( null === $name ) {
+		// Classic content between/around blocks has no block name.
+		$class = 'freeform';
+	} elseif ( isset( $blocks_to_wrap[ $name ] ) ) {
+		$class = $blocks_to_wrap[ $name ];
+	} else {
+		return $block_content;
 	}
 
-	// The core/freeform block doesn't have a block name. So we need to check for null to wrap it...
-	if ( null === $block['blockName'] && ! empty( $block_content ) && ! ctype_space( $block_content ) ) {
-		$block_content = '<span class="wp-block-freeform">' . $block_content . '</span>';
-	}
-
-	return $block_content;
-}, 10, 2 );
+	return '<div class="wp-block-' . esc_attr( $class ) . '">' . $block_content . '</div>';
+}
+add_filter( 'render_block', 'jaws_wrap_core_blocks', 10, 2 );
